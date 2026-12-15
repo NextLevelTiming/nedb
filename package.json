@@ -1,6 +1,6 @@
 {
   "name": "@nlt-public/nedb",
-  "version": "1.8.8",
+  "version": "1.8.9",
   "author": "Louis Chatriot <louis.chatriot@gmail.com>",
   "contributors": [
     "Louis Chatriot"
@@ -11,10 +11,10 @@
     "datastore",
     "embedded"
   ],
-  "homepage": "https://github.com/Next-Level-Timing/nedb",
+  "homepage": "https://github.com/NextLevelTiming/nedb",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Next-Level-Timing/nedb.git"
+    "url": "git+https://github.com/NextLevelTiming/nedb.git"
   },
   "dependencies": {
     "async": "^3.2.0",

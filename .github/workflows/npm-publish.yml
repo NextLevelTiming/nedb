@@ -1,9 +1,11 @@
-# Runs the tests and publishes to npm when a GitHub release is published.
+# Runs the tests and stages a publish to npm when a GitHub release is published.
 #
 # Publishing uses npm trusted publishing (OIDC): npm trusts this workflow file, so no npm token is
-# stored in the repo. The trusted publisher on npmjs.com must name Next-Level-Timing / nedb and this
-# file, npm-publish.yml, and allow `npm publish`. Provenance is added automatically because the repo
-# and package are public.
+# stored in the repo. The trusted publisher on npmjs.com names NextLevelTiming / nedb, this file
+# (npm-publish.yml) and the Nedb environment, and allows `npm stage publish` only. So this workflow
+# stages the release, and it goes live once a maintainer approves it on npmjs.com (with 2FA), or
+# with `npm stage approve <stage-id>`. Provenance is added automatically because the repo and
+# package are public.
 # https://docs.npmjs.com/trusted-publishers
 
 name: nedb
@@ -15,6 +17,8 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    # Must match the environment on the npm trusted publisher, including case
+    environment: Nedb
     permissions:
       contents: read
       # Lets npm exchange the workflow's OIDC token for a short-lived publish credential
@@ -26,8 +30,8 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
-      # Trusted publishing needs npm 11.5.1 or later
-      - run: npm install -g npm@^11.5.1
+      # `npm stage` is new in npm 12, which needs Node 24.15 or later
+      - run: npm install -g npm@^12.2.3
       - run: npm ci
       - run: npm test
-      - run: npm publish
+      - run: npm stage publish
